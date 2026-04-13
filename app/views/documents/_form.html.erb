@@ -1,0 +1,26 @@
+<%= form_with(model: document, class: "form") do |form| %>
+  <% if document.errors.any? %>
+    <div class="error-messages">
+      <h3><%= pluralize(document.errors.count, "error") %> prevented this document from being saved:</h3>
+      <ul>
+        <% document.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :title %>
+    <%= form.text_field :title, placeholder: "Enter document title" %>
+  </div>
+
+  <div class="field">
+    <%= form.label :file, "Upload File (PDF or Image)" %>
+    <%= form.file_field :file, accept: "application/pdf,image/png,image/jpeg" %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "Upload Document", class: "btn btn-primary" %>
+  </div>
+<% end %>

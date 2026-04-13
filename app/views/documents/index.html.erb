@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="header">
+    <h1>Documents</h1>
+    <%= link_to "Upload New Document", new_document_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if notice.present? %>
+    <p class="notice"><%= notice %></p>
+  <% end %>
+
+  <% if @documents.any? %>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Status</th>
+          <th>Uploaded</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @documents.each do |document| %>
+          <tr>
+            <td><%= document.title %></td>
+            <td>
+              <% if document.extracted_text.present? %>
+                <span class="badge badge-success">Processed</span>
+              <% else %>
+                <span class="badge badge-pending">Pending</span>
+              <% end %>
+            </td>
+            <td><%= document.created_at.strftime("%b %d, %Y %H:%M") %></td>
+            <td><%= link_to "View", document_path(document), class: "btn btn-sm" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p class="empty-state">No documents uploaded yet. Upload your first document to get started.</p>
+  <% end %>
+</div>
